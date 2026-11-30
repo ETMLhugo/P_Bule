@@ -1,8 +1,6 @@
 // @ts-check
 
-/**
- * Calcule une énergie en ajoutant un bonus.
- */
+
 /**
  *
  * @param {number} base combien d energie il a de base
@@ -13,9 +11,6 @@ export function calculateEnergy(base, bonus = 0) {
   return base + bonus;
 }
 
-/**
- * Multiplie une énergie par un facteur.
- */
 /**
  *
  * @param {number} energy combien d energie il a de base
