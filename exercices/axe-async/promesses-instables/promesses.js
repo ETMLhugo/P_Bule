@@ -28,7 +28,7 @@ export function delayValue(value, delay) {
  */
 export function checkTemporalCode(code) {
   return new Promise((resolve, reject) => {
-    if (code == "NYX") {
+    if (code === "NYX") {
       resolve("Code accepté");
     } else {
       reject(new Error("Code refusé"));
@@ -59,11 +59,5 @@ export function prepareMessage(message) {
  * "Code accepté" si le code vaut "NYX", sinon "Code refusé".
  */
 export function safeTemporalCode(code) {
-return checkTemporalCode(code).catch((value) => {
- if (value.resolve)
-  {return value;
-
-  }else return "Code refusé";
-
-})
+return checkTemporalCode(code).catch(() => "Code refusé");
 }
