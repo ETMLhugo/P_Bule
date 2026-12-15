@@ -32,7 +32,7 @@ export class Discovery {
    * @returns {number} L'année de la date de la découverte (ex. 2024).
    */
   year() {
-   return this.date.getFullYear();
+    return this.date.getFullYear();
   }
 }
 
@@ -44,12 +44,9 @@ export class Discovery {
  * @returns {number} Le nombre de jours arrondi entre les deux dates (négatif si date2 est avant date1).
  */
 export function daysBetween(date1, date2) {
-  let oneDay = 1000 * 60 * 60 * 24;
-let diff = date2.getTime() - date1.getTime();
-return Math.round(diff / oneDay);
-
-
-
+  const oneDay = 1000 * 60 * 60 * 24;
+  const diff = date2.getTime() - date1.getTime();
+  return Math.round(diff / oneDay);
 }
 
 /**
@@ -60,7 +57,7 @@ return Math.round(diff / oneDay);
  * @returns {Discovery | undefined} La première découverte qui porte ce nom, ou undefined si aucune ne correspond.
  */
 export function findDiscovery(discoveries, name) {
- return discoveries.find((discoveries) => discoveries.name === name);
+  return discoveries.find((discovery) => discovery.name === name);
 }
 
 /**
@@ -70,5 +67,5 @@ export function findDiscovery(discoveries, name) {
  * @returns {string} Le résumé au format "<nom> - <année>".
  */
 export function discoverySummary(discovery) {
- return discovery.name + " - " + discovery.date.getFullYear();
+  return discovery.name + " - " + discovery.date.getFullYear();
 }
