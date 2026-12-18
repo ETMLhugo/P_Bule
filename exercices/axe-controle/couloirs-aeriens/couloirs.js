@@ -36,7 +36,7 @@ export function validateAltitude(altitude) {
  */
 export function countAtAltitude(altitudes, altitude) {
   let count = 0;
-  for (let value of altitudes) {
+  for (const value of altitudes) {
     if (value === altitude) {
       count++;
     }
@@ -68,10 +68,11 @@ export function checkCorridor(altitudes, altitude) {
  * @throws {Error} Si une altitude est interdite (validateAltitude) ou si un couloir est saturé (checkCorridor).
  */
 export function checkAirspace(altitudes) {
-  for (let value of altitudes) {
+  const ALTCORR = [50, 100, 150];
+  for (const value of altitudes) {
     validateAltitude(value);
   }
-  for (let corridor of [50, 100, 150]) {
+  for (const corridor of ALTCORR) {
     checkCorridor(altitudes, corridor);
   }
   return "Espace aérien sûr";
