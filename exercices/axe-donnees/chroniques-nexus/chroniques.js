@@ -44,9 +44,9 @@ export class Discovery {
  * @returns {number} Le nombre de jours arrondi entre les deux dates (négatif si date2 est avant date1).
  */
 export function daysBetween(date1, date2) {
-  const oneDay = 1000 * 60 * 60 * 24;
+  const ONE_DAY = 1000 * 60 * 60 * 24;
   const diff = date2.getTime() - date1.getTime();
-  return Math.round(diff / oneDay);
+  return Math.round(diff / ONE_DAY);
 }
 
 /**
