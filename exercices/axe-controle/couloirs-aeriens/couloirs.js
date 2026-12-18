@@ -15,17 +15,16 @@ export const MAX_DRONES_PER_CORRIDOR = 5;
  * @throws {Error} Si l'altitude n'est pas autorisée ("Altitude interdite : <altitude> m").
  */
 export function validateAltitude(altitude) {
-switch (altitude) {
-  case 50:
-    return altitude;
-      case 100:
-    return altitude;
-      case 150:
-    return altitude;
-  default:
-   throw new Error("Altitude interdite : " + altitude + " m" );
-    
-}
+  switch (altitude) {
+    case 50:
+      return altitude;
+    case 100:
+      return altitude;
+    case 150:
+      return altitude;
+    default:
+      throw new Error(`Altitude interdite : ${altitude} m`);
+  }
 }
 
 /**
@@ -36,13 +35,13 @@ switch (altitude) {
  * @returns {number} Le nombre de drones à cette altitude.
  */
 export function countAtAltitude(altitudes, altitude) {
-let count = 0;
+  let count = 0;
   for (let value of altitudes) {
-if ( value == altitude){
-count++;
-}
-}
-return count;
+    if (value === altitude) {
+      count++;
+    }
+  }
+  return count;
 }
 
 /**
@@ -54,17 +53,11 @@ return count;
  * @throws {Error} Si le couloir contient plus de MAX_DRONES_PER_CORRIDOR drones ("Collision à <altitude> m").
  */
 export function checkCorridor(altitudes, altitude) {
-let count = 0;
-  for (let value of altitudes) {
-if ( value == altitude){
-count++;
-}
-}
-if(count > MAX_DRONES_PER_CORRIDOR)
-{
-  throw new Error("Collision à "+altitude+" m");
-}else return count;
-
+  let count = countAtAltitude(altitudes, altitude);
+  if (count > MAX_DRONES_PER_CORRIDOR) {
+    throw new Error(`Collision à ${altitude} m`);
+  }
+  return count;
 }
 
 /**
@@ -76,12 +69,12 @@ if(count > MAX_DRONES_PER_CORRIDOR)
  */
 export function checkAirspace(altitudes) {
   for (let value of altitudes) {
-   validateAltitude(value);
+    validateAltitude(value);
   }
-  for (let corridor of [50,100,150]){
-  checkCorridor(altitudes,corridor);
-}
-return "Espace aérien sûr";
+  for (let corridor of [50, 100, 150]) {
+    checkCorridor(altitudes, corridor);
+  }
+  return "Espace aérien sûr";
 }
 
 /**
@@ -91,13 +84,9 @@ return "Espace aérien sûr";
  * @returns {string} "Espace aérien sûr" si tout va bien, sinon "Alerte : <message de l'erreur>".
  */
 export function airspaceReport(altitudes) {
-
-    try {
-     
-      return  checkAirspace(altitudes);
-    } catch (error) {
-      return "Alerte : " + error.message;
-    }
-  
-  
+  try {
+    return checkAirspace(altitudes);
+  } catch (error) {
+    return "Alerte : " + error.message;
+  }
 }
