@@ -24,11 +24,7 @@ export function createReservoir(name, capacity) {
     capacity: capacity,
     level: 0,
     history: [],
-<<<<<<< Updated upstream
-  }
-=======
   };
->>>>>>> Stashed changes
 }
 
 /**
@@ -41,16 +37,15 @@ export function createReservoir(name, capacity) {
  * @throws {Error} Si `amount` est inférieur ou égal à 0.
  */
 export function fillReservoir(reservoir, amount) {
-<<<<<<< Updated upstream
   if (amount <= 0) {
     throw new Error("Quantité invalide");
   } else {
-    if (reservoir.capacity >= (reservoir.level + amount)) {
+    if (reservoir.capacity >= reservoir.level + amount) {
       reservoir.level += amount;
       reservoir.history.push(amount);
       return amount;
-    } else if (reservoir.capacity < (reservoir.level + amount)) {
-      let added = reservoir.capacity - reservoir.level;
+    } else if (reservoir.capacity < reservoir.level + amount) {
+      const added = reservoir.capacity - reservoir.level;
       reservoir.level += added;
       if (added > 0) {
         reservoir.history.push(added);
@@ -58,15 +53,6 @@ export function fillReservoir(reservoir, amount) {
       return added;
     }
   }
-=======
-  const alpha = createReservoir("Alpha", 100);
-
-  if (amount <= 0) {
-    return throw new Error("Quantité invalide");
-  }
-
-  alpha.level = amount + (alpha.capacity - amount);
->>>>>>> Stashed changes
 }
 
 /**
@@ -82,12 +68,12 @@ export function drainReservoir(reservoir, amount) {
   if (amount <= 0) {
     throw new Error("Quantité invalide");
   } else {
-    if ((reservoir.level - amount) >= 0) {
+    if (reservoir.level - amount >= 0) {
       reservoir.level -= amount;
       reservoir.history.push(-amount);
       return amount;
-    } else if ((reservoir.level - amount) < 0) {
-      let removed = reservoir.level;
+    } else if (reservoir.level - amount < 0) {
+      const removed = reservoir.level;
       reservoir.level -= removed;
       if (removed > 0) {
         reservoir.history.push(-removed);
@@ -107,15 +93,15 @@ export function drainReservoir(reservoir, amount) {
  * @returns {void}
  */
 export function applyLeak(reservoirs, loss) {
-  for (let x of reservoirs) {
-    let newLevel = calculateOutput(x.level, loss);
+  for (const number of reservoirs) {
+    let newLevel = calculateOutput(number.level, loss);
     if (newLevel < 0) {
       newLevel = 0;
     }
-    let lost = x.level - newLevel;
-    x.level = newLevel;
+    let lost = number.level - newLevel;
+    number.level = newLevel;
     if (lost > 0) {
-      x.history.push(-lost);
+      number.history.push(-lost);
     }
   }
 }
