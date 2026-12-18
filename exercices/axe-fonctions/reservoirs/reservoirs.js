@@ -24,7 +24,11 @@ export function createReservoir(name, capacity) {
     capacity: capacity,
     level: 0,
     history: [],
+<<<<<<< Updated upstream
   }
+=======
+  };
+>>>>>>> Stashed changes
 }
 
 /**
@@ -37,6 +41,7 @@ export function createReservoir(name, capacity) {
  * @throws {Error} Si `amount` est inférieur ou égal à 0.
  */
 export function fillReservoir(reservoir, amount) {
+<<<<<<< Updated upstream
   if (amount <= 0) {
     throw new Error("Quantité invalide");
   } else {
@@ -53,6 +58,15 @@ export function fillReservoir(reservoir, amount) {
       return added;
     }
   }
+=======
+  const alpha = createReservoir("Alpha", 100);
+
+  if (amount <= 0) {
+    return throw new Error("Quantité invalide");
+  }
+
+  alpha.level = amount + (alpha.capacity - amount);
+>>>>>>> Stashed changes
 }
 
 /**
