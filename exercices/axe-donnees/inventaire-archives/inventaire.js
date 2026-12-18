@@ -8,8 +8,8 @@
  * @returns {string[]} L'inventaire, avec l'artefact ajouté à la fin.
  */
 export function addArtifact(inventory, artifact) {
-   inventory.push(artifact);
-   return inventory;
+  inventory.push(artifact);
+  return inventory;
 }
 
 /**
@@ -31,7 +31,7 @@ export function removeLastArtifact(inventory) {
  * @returns {string[]} L'inventaire modifié.
  */
 export function replaceArtifact(inventory, index, artifact) {
-  inventory.splice(index, index, artifact);
+  inventory.splice(index, 1, artifact);
   return inventory;
 }
 
@@ -43,7 +43,7 @@ export function replaceArtifact(inventory, index, artifact) {
  * @returns {string | undefined} Le premier artefact strictement égal à name, ou undefined s'il n'est pas trouvé.
  */
 export function findArtifact(inventory, name) {
-  return inventory.find((item) => item === name );
+  return inventory.find((item) => item === name);
 }
 
 /**
@@ -53,7 +53,7 @@ export function findArtifact(inventory, name) {
  * @returns {string} Le nom sans espaces au début et à la fin, en minuscules.
  */
 export function normalizeArtifactName(name) {
-   return name.trim().toLowerCase();
+  return name.trim().toLowerCase();
 }
 
 /**
